@@ -1,0 +1,6 @@
+# Apple Pay domain verification. The file must be extensionless and
+# served as text/plain or Apple's check fails.
+# https://sycamorecoffeeco.com/.well-known/apple-developer-merchantid-domain-association
+/.well-known/apple-developer-merchantid-domain-association
+  Content-Type: text/plain
+  Cache-Control: no-cache
