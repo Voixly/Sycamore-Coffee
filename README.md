@@ -5,10 +5,15 @@ Hugo. No theme, no build step beyond Hugo itself, no JavaScript framework.
 
 ## Requirements
 
-Hugo **extended** v0.165. Cloudflare Pages defaults to 0.147.7; set
-`HUGO_VERSION` to `0.165.0` in the Pages build environment or the deploy will
-use an older binary than this repo expects. Verify locally with `hugo version`;
-the string must contain `extended`.
+Hugo v0.171. Cloudflare Pages defaults to 0.147.7; set `HUGO_VERSION` to
+`0.171.0` in the Pages build environment (Production and Preview) or the
+deploy will use an older binary than this repo expects.
+
+Hugo 0.170 removed the separate extended build. WebP processing, which the
+photo partial needs, is in the regular binary. Pages still downloads a file
+named `hugo_extended_*`; for 0.171 that file is the same binary. Leave the
+variable as `0.171.0`, with no `extended_` prefix. `hugo version` no longer
+prints `extended`.
 
 ```sh
 brew install hugo     # macOS
@@ -175,7 +180,7 @@ to whoever submitted the form, via `reply_to`.
 |---|---|
 | Build command | `hugo --gc --minify` |
 | Output directory | `public` |
-| Environment variable | `HUGO_VERSION` = `0.165.0` (Pages default is 0.147.7) |
+| Environment variable | `HUGO_VERSION` = `0.171.0` (Pages default is 0.147.7) |
 
 `functions/` is picked up automatically; it is not part of the Hugo build.
 

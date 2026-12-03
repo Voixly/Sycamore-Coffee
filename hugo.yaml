@@ -11,10 +11,19 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+    # 0.171 turns embedded link hooks on for every site. They reject tel:
+    # links in the thank-you and message-failed pages.
+    renderHooks:
+      link:
+        useEmbedded: never
+      image:
+        useEmbedded: never
 imaging:
-  quality: 78
   resampleFilter: Lanczos
   anchor: Smart
+  # quality moved here in 0.163. Photos are published as WebP.
+  webp:
+    quality: 78
 params:
   tagline: Coffee Crafted for Connection.
   description: Nestled in the heart of Magnolia, we’re more than a coffee shop—we’re a place where community grows, one cup at a time.
