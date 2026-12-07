@@ -79,23 +79,31 @@
   </div>
 </section>
 
-<section class="band band-blush" aria-labelledby="community-title">
+<section class="band band-blush" aria-labelledby="subs-title">
   <div class="home-wrap">
-    <h2 class="section-title" id="community-title">Committed to the Community</h2>
-    <div class="commit-grid">
-      <article>
-        <h3>Quality First</h3>
-        <p>We source the finest beans and roast them meticulously to ensure every sip is a testament to our craft.</p>
-      </article>
-      <article>
-        <h3>A Welcoming Space</h3>
-        <p>Designed for everyone—from private rooms for deep work to a playground area for the kids.</p>
-      </article>
-      <article>
-        <h3>Local Engagement</h3>
-        <p>We’re a hub for local talent, hosting everything from open mic nights to community book clubs.</p>
-      </article>
-    </div>
+    <h2 class="section-title" id="subs-title">Coffee Subscriptions</h2>
+    {{ with $menu.subscription }}
+      <p class="sub-lede">Unlimited coffee, every day you come in. Every plan includes drip, and you sign up at the counter.</p>
+      <div class="sub-grid">
+        {{ $plans := .items }}
+        {{ $count := len $plans }}
+        {{ range $i, $plan := $plans }}
+          <article class="sub-card{{ if eq (add $i 1) $count }} is-featured{{ end }}">
+            {{ if eq (add $i 1) $count }}<p class="sub-flag">Full plan</p>{{ end }}
+            <h3>{{ $plan.name }}</h3>
+            {{ with or $plan.large $plan.small }}
+              {{ $parts := split . " / " }}
+              <p class="sub-price"><sup>$</sup>{{ index $parts 0 }}{{ if gt (len $parts) 1 }} <span class="sub-period">/ {{ index $parts 1 }}</span>{{ end }}</p>
+            {{ end }}
+            {{ with $plan.desc }}<p>{{ . }}</p>{{ end }}
+            {{ with $plan.note }}<p class="sub-includes">{{ . }}</p>{{ end }}
+          </article>
+        {{ end }}
+      </div>
+      <p class="sub-actions">
+        <a class="btn btn-primary" href="{{ "/menu/#subscription" | relURL }}">See the plans</a>
+      </p>
+    {{ end }}
     {{ with $menu.happyHour }}
       {{ $deal := index .items 0 }}
       <aside class="hh-band">

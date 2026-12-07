@@ -98,6 +98,7 @@
 
 /* Anchored sections must clear the sticky header. */
 :target { scroll-margin-top: calc(var(--header-h) + 1rem); }
+#subscription,
 #coffee,
 #flights,
 #favorites,
@@ -106,6 +107,7 @@
 #kids,
 #happy-hour { scroll-margin-top: 150px; }
 @media (max-width: 900px) {
+  #subscription,
   #coffee,
   #flights,
   #favorites,
@@ -758,27 +760,90 @@ main:has(.invite-band) + .site-footer,
   color: var(--blue-1000);
 }
 
-.commit-grid {
+.sub-lede {
+  text-align: center;
+  max-width: 36rem;
+  margin: -1.4rem auto 2rem;
+  font-size: var(--step-1);
+}
+.sub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: 2.2rem;
-  padding-bottom: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  align-items: start;
 }
-.commit-grid h3 {
+.sub-card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-card);
+  padding: 1.45rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+.sub-card h3 {
   font-size: var(--step-2);
-  margin-bottom: 0.55rem;
+  margin: 0 0 0.15rem;
 }
-.commit-grid p { color: var(--muted); }
+.sub-flag {
+  margin: 0 0 0.45rem;
+  font-family: var(--sans);
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sub-price {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-size: var(--step-3);
+  line-height: 1;
+}
+.sub-price sup {
+  font-family: var(--sans);
+  font-size: 0.55em;
+  font-weight: 700;
+  margin-right: 0.04em;
+}
+.sub-period {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.sub-card p:last-child { margin-bottom: 0; }
+.sub-includes {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+.sub-card.is-featured { background: var(--coral-1000); }
+.sub-actions {
+  text-align: center;
+  margin: 1.7rem 0 0;
+}
 .hh-band {
   text-align: center;
-  padding: 1.6rem 1.2rem 2.4rem;
+  margin-top: 2.1rem;
+  padding: 1.5rem 1.2rem 0.2rem;
+  border-top: 1px solid color-mix(in oklch, var(--coral-900) 28%, transparent);
 }
 .hh-band h3 { font-size: var(--step-2); margin-bottom: 0.45rem; }
+.hh-band p:last-child { margin-bottom: 0; }
 .band-blush .section-title,
 .band-blush h3 { color: var(--coral-1000); }
 .band-blush p,
 .band-blush .text-link,
 .band-blush a { color: var(--coral-900); }
+.band-blush .sub-card h3,
+.band-blush .sub-card .sub-price,
+.band-blush .sub-card .sub-flag { color: var(--coral-1000); }
+.band-blush .sub-card p { color: var(--blue-900); }
+.band-blush .sub-card.is-featured h3,
+.band-blush .sub-card.is-featured .sub-price,
+.band-blush .sub-card.is-featured .sub-flag { color: var(--white); }
+.band-blush .sub-card.is-featured p { color: var(--coral-400); }
+.band-blush .btn-primary,
+.band-blush .btn-primary:hover { color: var(--white); }
 
 .wheels-grid {
   display: grid;
@@ -801,6 +866,9 @@ main:has(.invite-band) + .site-footer,
   .wheels-grid { grid-template-columns: 1fr; }
   .photo-row { grid-template-columns: 1fr 1fr; }
   .home-hero { padding-top: 1.5rem; }
+}
+@media (max-width: 800px) {
+  .sub-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
