@@ -762,38 +762,28 @@ main:has(.invite-band) + .site-footer,
 
 .sub-lede {
   text-align: center;
-  max-width: 36rem;
-  margin: -1.4rem auto 2rem;
+  max-width: 34rem;
+  margin: -1.2rem auto 1.8rem;
   font-size: var(--step-1);
 }
-.sub-grid {
+.sub-sheet {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.1rem;
-  align-items: start;
-}
-.sub-card {
   background: var(--cream);
   color: var(--ink);
   border-radius: var(--radius-card);
-  padding: 1.45rem 1.35rem 1.35rem;
-  display: flex;
-  flex-direction: column;
 }
-.sub-card h3 {
+.sub-plan {
+  padding: 1.55rem 1.4rem 1.45rem;
+  min-width: 0;
+}
+.sub-plan + .sub-plan { border-left: 1px solid var(--coral-600); }
+.sub-plan h3 {
   font-size: var(--step-2);
-  margin: 0 0 0.15rem;
-}
-.sub-flag {
   margin: 0 0 0.45rem;
-  font-family: var(--sans);
-  font-size: var(--step--2);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .sub-price {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.7rem;
   font-family: var(--display);
   font-size: var(--step-3);
   line-height: 1;
@@ -809,17 +799,12 @@ main:has(.invite-band) + .site-footer,
   font-size: var(--step--1);
   font-weight: 600;
 }
-.sub-card p:last-child { margin-bottom: 0; }
+.sub-offer { margin: 0; }
+.sub-plan p:last-child { margin-bottom: 0; }
 .sub-includes {
-  margin-top: auto;
-  padding-top: 0.75rem;
+  margin: 0.55rem 0 0;
   font-size: var(--step--1);
   line-height: 1.45;
-}
-.sub-card.is-featured { background: var(--coral-1000); }
-.sub-actions {
-  text-align: center;
-  margin: 1.7rem 0 0;
 }
 .hh-band {
   text-align: center;
@@ -834,16 +819,9 @@ main:has(.invite-band) + .site-footer,
 .band-blush p,
 .band-blush .text-link,
 .band-blush a { color: var(--coral-900); }
-.band-blush .sub-card h3,
-.band-blush .sub-card .sub-price,
-.band-blush .sub-card .sub-flag { color: var(--coral-1000); }
-.band-blush .sub-card p { color: var(--blue-900); }
-.band-blush .sub-card.is-featured h3,
-.band-blush .sub-card.is-featured .sub-price,
-.band-blush .sub-card.is-featured .sub-flag { color: var(--white); }
-.band-blush .sub-card.is-featured p { color: var(--coral-400); }
-.band-blush .btn-primary,
-.band-blush .btn-primary:hover { color: var(--white); }
+.band-blush .sub-plan h3,
+.band-blush .sub-plan .sub-price { color: var(--coral-1000); }
+.band-blush .sub-plan p { color: var(--coral-900); }
 
 .wheels-grid {
   display: grid;
@@ -868,7 +846,11 @@ main:has(.invite-band) + .site-footer,
   .home-hero { padding-top: 1.5rem; }
 }
 @media (max-width: 800px) {
-  .sub-grid { grid-template-columns: 1fr; }
+  .sub-sheet { grid-template-columns: 1fr; }
+  .sub-plan + .sub-plan {
+    border-left: 0;
+    border-top: 1px solid var(--coral-600);
+  }
 }
 
 @media (max-width: 640px) {

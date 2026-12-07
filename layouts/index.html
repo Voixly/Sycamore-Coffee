@@ -81,28 +81,22 @@
 
 <section class="band band-blush" aria-labelledby="subs-title">
   <div class="home-wrap">
-    <h2 class="section-title" id="subs-title">Coffee Subscriptions</h2>
+    <h2 class="section-title" id="subs-title">Unlimited Drip Coffee</h2>
     {{ with $menu.subscription }}
-      <p class="sub-lede">Unlimited coffee, every day you come in. Every plan includes drip, and you sign up at the counter.</p>
-      <div class="sub-grid">
-        {{ $plans := .items }}
-        {{ $count := len $plans }}
-        {{ range $i, $plan := $plans }}
-          <article class="sub-card{{ if eq (add $i 1) $count }} is-featured{{ end }}">
-            {{ if eq (add $i 1) $count }}<p class="sub-flag">Full plan</p>{{ end }}
-            <h3>{{ $plan.name }}</h3>
-            {{ with or $plan.large $plan.small }}
+      <p class="sub-lede">Coffee subscriptions, signed up at the counter.</p>
+      <div class="sub-sheet">
+        {{ range .items }}
+          <article class="sub-plan">
+            <h3>{{ .name }}</h3>
+            {{ with or .large .small }}
               {{ $parts := split . " / " }}
               <p class="sub-price"><sup>$</sup>{{ index $parts 0 }}{{ if gt (len $parts) 1 }} <span class="sub-period">/ {{ index $parts 1 }}</span>{{ end }}</p>
             {{ end }}
-            {{ with $plan.desc }}<p>{{ . }}</p>{{ end }}
-            {{ with $plan.note }}<p class="sub-includes">{{ . }}</p>{{ end }}
+            {{ with .desc }}<p class="sub-offer">{{ . }}</p>{{ end }}
+            {{ with .note }}<p class="sub-includes">{{ . }}</p>{{ end }}
           </article>
         {{ end }}
       </div>
-      <p class="sub-actions">
-        <a class="btn btn-primary" href="{{ "/menu/#subscription" | relURL }}">See the plans</a>
-      </p>
     {{ end }}
     {{ with $menu.happyHour }}
       {{ $deal := index .items 0 }}
