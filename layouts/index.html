@@ -88,7 +88,9 @@
           {{ $topo := "/images/brand/membership-topo.svg" }}
           {{ if eq $i 1 }}{{ $topo = "/images/brand/membership-topo-center.svg" }}{{ end }}
           <article class="member-card{{ if eq $i 1 }} is-center{{ end }}">
-            <img class="member-topo" src="{{ $topo | relURL }}" alt="" width="847" height="847">
+            <div class="member-topo" aria-hidden="true">
+              <img src="{{ $topo | relURL }}" alt="" width="847" height="847">
+            </div>
             <h3>{{ $plan.name }}</h3>
             {{ with or $plan.large $plan.small }}
               {{ $parts := split . " / " }}

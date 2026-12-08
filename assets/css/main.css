@@ -789,20 +789,34 @@ main:has(.invite-band) + .site-footer,
     0 28px 42px rgba(26, 38, 43, 0.24);
 }
 .member-card.is-center { background: var(--coral-1000); }
+.member-card:nth-child(1) { --topo-turn: 162deg; }
+.member-card:nth-child(2) { --topo-turn: 208deg; }
+.member-card:nth-child(3) { --topo-turn: 252deg; }
 .member-topo {
   position: absolute;
-  left: 50%;
-  top: 54%;
-  width: 128%;
-  height: auto;
-  transform: translateX(-50%) rotate(180deg);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72%;
+  overflow: hidden;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 100%);
+}
+.member-topo img {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 250%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--topo-turn));
 }
 .member-card > :not(.member-topo) { position: relative; z-index: 1; }
 .member-card h3 {
   font-size: clamp(2rem, 3.4vw, 3.05rem);
   line-height: 0.95;
-  margin: 0.15rem 0 0.85rem;
+  margin: 0.2rem 0 2.15rem;
   color: var(--harvest-500);
 }
 .member-price {
