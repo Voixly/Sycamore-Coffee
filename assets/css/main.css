@@ -1591,6 +1591,16 @@ main:has(.invite-band) + .site-footer,
   font: inherit;
   color: inherit;
 }
+/* Safari keeps its own menu chrome, and with the inherited line-height it
+   paints the chosen option twice. appearance: none is what lets our border,
+   type, and padding through. */
+.contact-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1.2;
+  background-color: var(--paper);
+  padding-right: 2.4rem;
+}
 .contact-form textarea { min-height: 8rem; resize: vertical; }
 .contact-form--float > label:not(.inline) {
   position: relative;
@@ -1645,6 +1655,22 @@ main:has(.invite-band) + .site-footer,
   min-height: 3.15rem;
   padding: 1.35rem 0.8rem 0.4rem;
   border-radius: 4px;
+}
+.contact-form--float > label:not(.inline) select {
+  padding-right: 2.4rem;
+  line-height: 1.2;
+}
+.contact-form--float > label:not(.inline):has(select)::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
 }
 .contact-form--float > label:not(.inline):nth-child(1 of label:not(.inline)) :is(input, textarea, select) {
   border-top-left-radius: 16px;
