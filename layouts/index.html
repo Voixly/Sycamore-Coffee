@@ -79,23 +79,43 @@
   </div>
 </section>
 
-<section class="band band-blush" aria-labelledby="community-title">
+<section class="band band-blush" aria-labelledby="subs-title">
   <div class="home-wrap">
-    <h2 class="section-title" id="community-title">Committed to the Community</h2>
-    <div class="commit-grid">
-      <article>
-        <h3>Quality First</h3>
-        <p>We source the finest beans and roast them meticulously to ensure every sip is a testament to our craft.</p>
-      </article>
-      <article>
-        <h3>A Welcoming Space</h3>
-        <p>Designed for everyone—from private rooms for deep work to a playground area for the kids.</p>
-      </article>
-      <article>
-        <h3>Local Engagement</h3>
-        <p>We’re a hub for local talent, hosting everything from open mic nights to community book clubs.</p>
-      </article>
-    </div>
+    <h2 class="section-title sub-heading" id="subs-title">Sycamore Coffee Subscriptions</h2>
+    {{ with $menu.subscription }}
+      <div class="sub-cards">
+        {{ range $i, $plan := .items }}
+          {{ $topo := "/images/brand/membership-topo.svg" }}
+          {{ if eq $i 1 }}{{ $topo = "/images/brand/membership-topo-center.svg" }}{{ end }}
+          <article class="member-card{{ if eq $i 1 }} is-center{{ end }}">
+            <div class="member-topo" aria-hidden="true">
+              <img src="{{ $topo | relURL }}" alt="" width="847" height="847">
+            </div>
+            <h3>{{ $plan.name }}</h3>
+            {{ with or $plan.large $plan.small }}
+              {{ $parts := split . " / " }}
+              <p class="member-price">
+                <img class="member-rule" src="{{ "/images/brand/membership-rule-start.svg" | relURL }}" alt="" width="155" height="2">
+                <span>${{ index $parts 0 }}{{ if gt (len $parts) 1 }} / {{ index $parts 1 }}{{ end }}</span>
+                <img class="member-rule" src="{{ "/images/brand/membership-rule-end.svg" | relURL }}" alt="" width="154" height="2">
+              </p>
+            {{ end }}
+            {{ $desc := $plan.desc }}
+            {{ if $plan.note }}
+              {{ $bits := split $desc " & " }}
+              <p class="member-offer">{{ if gt (len $bits) 1 }}{{ index $bits 0 }} &amp;<br>{{ index $bits 1 }}{{ else }}{{ $desc }}{{ end }}</p>
+              <p class="member-note">({{ $plan.note }})</p>
+            {{ else }}
+              {{ $prefix := replace $desc " Every Day" "" }}
+              <p class="member-offer">
+                {{ range split $prefix " & " }}<span>{{ . }}</span>{{ end }}
+                {{ if strings.Contains $desc "Every Day" }}<span class="member-day">Every Day</span>{{ end }}
+              </p>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
     {{ with $menu.happyHour }}
       {{ $deal := index .items 0 }}
       <aside class="hh-band">
