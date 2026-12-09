@@ -811,11 +811,15 @@ main:has(.invite-band) + .site-footer,
   padding: 9% 7% 8%;
   border: 2.5px solid var(--coral-700);
   border-radius: 22px;
-  background: var(--coral-900);
+  --card-bg: var(--coral-900);
+  background: var(--card-bg);
   color: var(--harvest-500);
   box-shadow: var(--shadow-elevation-medium);
 }
-.member-card.is-center { background: var(--coral-1000); }
+.member-card.is-center {
+  --card-bg: var(--coral-1000);
+  background: var(--card-bg);
+}
 .member-card:nth-child(1) { --topo-turn: 162deg; }
 .member-card:nth-child(2) { --topo-turn: 208deg; }
 .member-card:nth-child(3) { --topo-turn: 252deg; }
@@ -824,20 +828,19 @@ main:has(.invite-band) + .site-footer,
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  /* Card color shows through the top half. The lines ease in from
-     the middle and hold near full strength at the bottom. */
-  --topo-mask: linear-gradient(
-    to bottom,
-    hsl(0 0% 0% / 0) 0%,
-    hsl(0 0% 0% / 0) 42%,
-    hsl(0 0% 0% / 0.06) 50%,
-    hsl(0 0% 0% / 0.28) 64%,
-    hsl(0 0% 0% / 0.62) 78%,
-    hsl(0 0% 0% / 0.86) 90%,
-    hsl(0 0% 0% / 0.98) 100%
+}
+/* Lines run the full card. A wash in the card's own color holds at 96%
+   through 69% of the height, then fades out so the lines show at the bottom. */
+.member-topo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(from var(--card-bg) r g b / 0.96) 0%,
+    rgb(from var(--card-bg) r g b / 0.96) 69.33%,
+    rgb(from var(--card-bg) r g b / 0) 100%
   );
-  -webkit-mask-image: var(--topo-mask);
-  mask-image: var(--topo-mask);
 }
 .member-topo img {
   position: absolute;
