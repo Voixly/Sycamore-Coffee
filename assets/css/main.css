@@ -803,12 +803,11 @@ main:has(.invite-band) + .site-footer,
 .member-card {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 770 / 841;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 9% 7% 8%;
+  padding: 1.15rem 1.05rem 1.85rem;
   border: 2.5px solid var(--coral-700);
   border-radius: 22px;
   --card-bg: var(--coral-900);
@@ -853,9 +852,9 @@ main:has(.invite-band) + .site-footer,
 }
 .member-card > :not(.member-topo) { position: relative; z-index: 1; }
 .member-card h3 {
-  font-size: clamp(2rem, 3.4vw, 3.05rem);
+  font-size: var(--step-4);
   line-height: 0.95;
-  margin: 0.2rem 0 2.15rem;
+  margin: 0.1rem 0 1.2rem;
   color: var(--harvest-500);
 }
 .member-price {
@@ -938,7 +937,6 @@ main:has(.invite-band) + .site-footer,
 }
 @media (max-width: 800px) {
   .sub-cards { grid-template-columns: 1fr; max-width: 26rem; margin-inline: auto; }
-  .member-card { aspect-ratio: 770 / 780; }
 }
 
 @media (max-width: 640px) {

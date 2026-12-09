@@ -2,7 +2,7 @@
 {{ $addr := site.Params.address }}
 {{ $menu := partial "menu-data.html" . }}
 
-<section class="band band-navy">
+<section class="band band-navy" id="shop">
   <div class="home-wrap home-hero">
     {{ partial "photo.html" (dict
       "src" "photos/national-park.webp"
@@ -42,7 +42,7 @@
   </div>
 </section>
 
-<section class="band band-harvest">
+<section class="band band-harvest" id="community">
   <div class="home-wrap community-split">
     {{ partial "photo.html" (dict
       "src" "photos/mg-4561.webp"
@@ -60,7 +60,7 @@
   </div>
 </section>
 
-<section class="band band-slate" aria-labelledby="favorites-title">
+<section class="band band-slate" id="featured" aria-labelledby="favorites-title">
   <div class="home-wrap">
     <h2 class="section-title" id="favorites-title">Featured Favorites</h2>
     <div class="fav-mosaic">
@@ -79,7 +79,7 @@
   </div>
 </section>
 
-<section class="band band-blush" aria-labelledby="subs-title">
+<section class="band band-blush" id="subscriptions" aria-labelledby="subs-title">
   <div class="home-wrap">
     <h2 class="section-title sub-heading" id="subs-title">Sycamore Coffee Subscriptions</h2>
     {{ with $menu.subscription }}
@@ -150,7 +150,7 @@
     {{ end }}
     {{ with $menu.happyHour }}
       {{ $deal := index .items 0 }}
-      <aside class="hh-band">
+      <aside class="hh-band" id="happy-hour">
         <h3>{{ .name }}</h3>
         <p>{{ $deal.name }}{{ with $deal.desc }}, {{ . }}{{ end }}. Pull up a chair and stay awhile.</p>
         <p><a class="text-link" href="{{ "/menu/#happy-hour" | relURL }}">See the menu</a></p>
@@ -159,7 +159,7 @@
   </div>
 </section>
 
-<section class="band band-navy">
+<section class="band band-navy" id="on-wheels">
   <div class="home-wrap wheels-grid">
     <div class="wheels-left">
       <article class="cream-card">
