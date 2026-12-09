@@ -393,6 +393,8 @@
       document.head.append(script);
     });
 
+  const turnstileWidgets = new WeakMap();
+
   const initTurnstile = async () => {
     const hosts = document.querySelectorAll("[data-turnstile-host]");
 
@@ -428,14 +430,74 @@
 
     for (const host of hosts) {
       const action = host.getAttribute("data-action") || "turnstile-spin-v1";
-      const size = host.clientWidth > 0 && host.clientWidth < 300 ? "compact" : "normal";
-      window.turnstile.render(host, {
+      const hidden = host.getAttribute("data-execution") === "execute";
+      const size = hidden
+        ? "flexible"
+        : host.clientWidth > 0 && host.clientWidth < 300
+          ? "compact"
+          : "normal";
+      const options = {
         sitekey: siteKey,
         action,
         theme: "light",
         size,
-      });
+        appearance: host.getAttribute("data-appearance") || "always",
+      };
+
+      if (hidden) {
+        options.execution = "execute";
+        options.callback = () => {
+          host.dispatchEvent(new Event("turnstile-token"));
+        };
+        options["error-callback"] = () => {
+          host.dispatchEvent(new Event("turnstile-error"));
+        };
+        options["before-interactive-callback"] = () => {
+          host.classList.add("is-interactive");
+        };
+      }
+
+      turnstileWidgets.set(host, window.turnstile.render(host, options));
     }
+  };
+
+  /* The subscription form runs Turnstile with no checkbox unless Cloudflare
+     asks for one. The token has to exist before the request is sent. */
+  const ensureHiddenTurnstile = (form) => {
+    const host = form.querySelector('[data-execution="execute"]');
+
+    if (!host || !window.turnstile) {
+      return Promise.resolve();
+    }
+
+    const widgetId = turnstileWidgets.get(host);
+
+    if (widgetId && window.turnstile.getResponse(widgetId)) {
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+      const done = (failed) => {
+        host.removeEventListener("turnstile-token", onToken);
+        host.removeEventListener("turnstile-error", onError);
+        if (failed) {
+          reject(new Error("turnstile"));
+          return;
+        }
+        resolve();
+      };
+      const onToken = () => done(false);
+      const onError = () => done(true);
+
+      host.addEventListener("turnstile-token", onToken);
+      host.addEventListener("turnstile-error", onError);
+
+      try {
+        window.turnstile.execute(widgetId || host);
+      } catch {
+        done(true);
+      }
+    });
   };
 
   const resetTurnstile = (form) => {
@@ -444,8 +506,9 @@
     }
 
     for (const host of form.querySelectorAll("[data-turnstile-host]")) {
+      host.classList.remove("is-interactive");
       try {
-        window.turnstile.reset(host);
+        window.turnstile.reset(turnstileWidgets.get(host) || host);
       } catch {
         /* widget not mounted */
       }
@@ -464,11 +527,15 @@
 
       const failTpl = form.querySelector("[data-form-fail]");
       const failHtml = failTpl ? failTpl.innerHTML.trim() : "";
+      const successTpl = form.querySelector("[data-form-success]");
+      const successHtml = successTpl ? successTpl.innerHTML.trim() : "";
 
       const setStatus = (kind, message) => {
         status.hidden = false;
         if (kind === "error" && failHtml) {
           status.innerHTML = failHtml;
+        } else if (kind === "success" && successHtml) {
+          status.innerHTML = successHtml;
         } else {
           status.textContent = message;
         }
@@ -497,6 +564,8 @@
         setStatus("pending", "Sending your message.");
 
         try {
+          await ensureHiddenTurnstile(form);
+
           const res = await fetch(form.action, {
             method: "POST",
             body: new FormData(form),
@@ -505,7 +574,7 @@
 
           const url = res.url || "";
           if (url.includes("/thank-you/")) {
-            setStatus("success", "Thanks — we got it and will be in touch.");
+            setStatus("success", successHtml ? "" : "Thanks — we got it and will be in touch.");
             form.reset();
             resetTurnstile(form);
             return;
@@ -515,11 +584,18 @@
             "error",
             "Something went wrong and your message was not sent. Please email or call us."
           );
-        } catch {
-          setStatus(
-            "error",
-            "Something went wrong and your message was not sent. Please email or call us."
-          );
+        } catch (err) {
+          if (err && err.message === "turnstile") {
+            setStatus(
+              "error",
+              "The check could not be completed. Please try again in a moment."
+            );
+          } else {
+            setStatus(
+              "error",
+              "Something went wrong and your message was not sent. Please email or call us."
+            );
+          }
         } finally {
           submit.disabled = false;
           submit.textContent = idleLabel;

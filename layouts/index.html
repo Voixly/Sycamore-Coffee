@@ -115,6 +115,38 @@
           </article>
         {{ end }}
       </div>
+      <form class="contact-form sub-signup" action="{{ site.Params.formEndpoint }}" method="POST">
+        <input type="hidden" name="_subject" value="Subscription link request">
+        <input type="hidden" name="_thanks" value="subscription">
+        <div class="sub-signup-row">
+          <label>
+            <span class="sr-only">Subscription</span>
+            <select name="subscription" required>
+              <option value="">Subscription</option>
+              {{ range .items }}
+                {{ $price := or .large .small }}
+                {{ $parts := split $price " / " }}
+                {{ $label := printf "%s — $%s" .name (index $parts 0) }}
+                {{ if gt (len $parts) 1 }}{{ $label = printf "%s / %s" $label (index $parts 1) }}{{ end }}
+                <option value="{{ $label }}">{{ $label }}</option>
+              {{ end }}
+            </select>
+          </label>
+          <label>
+            <span class="sr-only">Name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Name" required>
+          </label>
+          <label>
+            <span class="sr-only">Phone number</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Phone number" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Get a subscription link</button>
+        </div>
+        {{ partial "form-meta.html" (dict "turnstile" "hidden") }}
+        <template data-form-success>
+          Thank you, we will send a subscription link within 24 hours. If you have any questions please reach out on our <a href="{{ "/contact/" | relURL }}#contact-form">contact form</a>.
+        </template>
+      </form>
     {{ end }}
     {{ with $menu.happyHour }}
       {{ $deal := index .items 0 }}

@@ -39,7 +39,7 @@
     </article>
   </div>
 
-  <form class="contact-form contact-form--float" action="{{ site.Params.formEndpoint }}" method="POST">
+  <form class="contact-form contact-form--float" id="contact-form" action="{{ site.Params.formEndpoint }}" method="POST">
     <h2>Do you have a question?</h2>
     <input type="hidden" name="_subject" value="Website inquiry">
     {{ partial "form-meta.html" . }}
