@@ -852,9 +852,9 @@ main:has(.invite-band) + .site-footer,
 }
 .member-card > :not(.member-topo) { position: relative; z-index: 1; }
 .member-card h3 {
-  font-size: clamp(1.75rem, 2.6vw, 2.45rem);
+  font-size: var(--step-4);
   line-height: 0.95;
-  margin: 0.1rem 0 0.75rem;
+  margin: 0.1rem 0 1.2rem;
   color: var(--harvest-500);
 }
 .member-price {
