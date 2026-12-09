@@ -1,5 +1,5 @@
 {{ define "main" }}
-<section class="page-hero">
+<section class="page-hero" id="about">
   <p class="eyebrow">Coffee crafted for connection</p>
   <h1>A few words about us</h1>
   <p class="hero-sub">Sycamore Coffee Co.</p>
@@ -9,7 +9,7 @@
   </p>
 </section>
 
-<section class="about-split">
+<section class="about-split" id="our-story">
   {{ partial "photo.html" (dict
     "src" "photos/interior.jpg"
     "alt" "The seating area inside Sycamore Coffee Co"
@@ -27,14 +27,14 @@
   </div>
 </section>
 
-<figure class="verse">
+<figure class="verse" id="verse">
   <blockquote>
     <p>Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance. Let perseverance finish its work so that you may be mature and complete, not lacking anything. If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.</p>
     <cite>James 1:2–5</cite>
   </blockquote>
 </figure>
 
-<section class="values">
+<section class="values" id="values">
   <div class="value">
     <h3>Connection</h3>
     <p>Sycamore Coffee Co. brings people together, using great coffee as a way to foster relationships and community bonds.</p>
@@ -53,14 +53,14 @@
   </div>
 </section>
 
-<section class="about-gallery">
+<section class="about-gallery" id="gallery">
   {{ $gallerySizes := "(max-width: 640px) 94vw, (max-width: 900px) 46vw, 31vw" }}
   {{ partial "photo.html" (dict "src" "photos/about-2.jpg" "alt" "The counter at Sycamore Coffee Co" "ratio" "4/5" "n" 1 "sizes" $gallerySizes) }}
   {{ partial "photo.html" (dict "src" "photos/sycamore-19.webp" "alt" "The Sycamore Coffee Co team behind the counter" "ratio" "4/5" "n" 2 "sizes" $gallerySizes) }}
   {{ partial "photo.html" (dict "src" "photos/latte-art.jpg" "alt" "Latte art in a Sycamore cup" "ratio" "4/5" "n" 3 "sizes" $gallerySizes) }}
 </section>
 
-<section class="tint-band theme-blue">
+<section class="tint-band theme-blue" id="testimonials">
 <section class="socials">
   <div class="section-head">
     <p class="eyebrow">Testimonials</p>
