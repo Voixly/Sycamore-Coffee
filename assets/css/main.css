@@ -68,7 +68,10 @@
 
   --radius: 12px;
   --radius-card: 28px;
-  --shadow: 0 18px 40px color-mix(in oklch, var(--blue-1000) 12%, transparent);
+  /* https://www.joshwcomeau.com/shadow-palette/ — medium elevation, light
+     straight overhead. --shadow-color is the hue of the surface the shadow
+     falls on (Comeau's tint). */
+  --shadow-color: 30deg 11% 60%;
   --header-h: 84px;
   /* @link custom pair 12px@320 → 36px@1440 */
   --gutter: clamp(0.75rem, 0.3214rem + 2.1429vw, 2.25rem);
@@ -84,6 +87,25 @@
   --step-3: clamp(1.728rem, 1.5939rem + 0.6704vw, 2.1973rem);
   --step-4: clamp(2.0736rem, 1.8813rem + 0.9614vw, 2.7466rem);
   --step-5: clamp(2.4883rem, 2.2183rem + 1.3499vw, 3.4332rem);
+}
+
+/* Declared on each surface, not only :root, so var(--shadow-color) tints to
+   that surface instead of the page default. */
+:root,
+.band-navy,
+.invite-band,
+.band-blush,
+.band-harvest,
+.band-blue,
+.band-slate,
+.tint-band.theme-coral,
+.tint-band.theme-blue,
+.hours-dialog {
+  --shadow-elevation-medium:
+    0px 0.6px 0.7px hsl(var(--shadow-color) / 0.19),
+    0px 2.3px 2.9px -0.6px hsl(var(--shadow-color) / 0.24),
+    0px 5.1px 6.3px -1.1px hsl(var(--shadow-color) / 0.29),
+    0px 11.6px 14.4px -1.7px hsl(var(--shadow-color) / 0.33);
 }
 
 /* 2. Reset / base ======================================================== */
@@ -264,7 +286,7 @@ ul { margin: 0 0 1.25em; padding-left: 1.2em; }
   border: 8px solid var(--cream);
   border-bottom-width: 36px;
   border-radius: 12px;
-  box-shadow: 0 12px 28px color-mix(in oklch, var(--blue-1000) 12%, transparent);
+  box-shadow: var(--shadow-elevation-medium);
   overflow: hidden;
   transform: rotate(var(--tilt));
 }
@@ -382,7 +404,9 @@ ul { margin: 0 0 1.25em; padding-left: 1.2em; }
   border-radius: var(--radius-card);
   background: var(--cream);
   color: var(--blue-1000);
-  box-shadow: var(--shadow);
+  /* The dialog floats on the blue scrim, not the page color behind it. */
+  --shadow-color: 199deg 93% 9%;
+  box-shadow: var(--shadow-elevation-medium);
 }
 .hours-dialog::backdrop {
   background: color-mix(in oklch, var(--blue-1000) 55%, transparent);
@@ -590,6 +614,7 @@ main:has(.invite-band) + .site-footer,
 .band-navy {
   background-color: var(--navy-band);
   color: var(--cream);
+  --shadow-color: 199deg 68% 18%;
 }
 .band-navy::before {
   content: "";
@@ -604,11 +629,13 @@ main:has(.invite-band) + .site-footer,
   background: var(--blush);
   color: var(--coral-1000);
   padding: 3.4rem 0;
+  --shadow-color: 0deg 29% 59%;
 }
 .band-harvest {
   background: var(--harvest-500);
   color: var(--harvest-1000);
   padding: 3.4rem 0;
+  --shadow-color: 30deg 26% 57%;
 }
 .band-harvest h2,
 .band-harvest .community-subhead { color: var(--harvest-1000); }
@@ -621,6 +648,7 @@ main:has(.invite-band) + .site-footer,
   background: var(--blue-500);
   color: var(--blue-1000);
   padding: 3.4rem 0;
+  --shadow-color: 203deg 28% 58%;
 }
 .band-blue .section-title { color: var(--blue-1000); }
 .band-blue .quote-grid blockquote { background: var(--blue-400); }
@@ -630,6 +658,7 @@ main:has(.invite-band) + .site-footer,
   background: var(--slate);
   color: var(--ink);
   padding-top: 3.6rem;
+  --shadow-color: 201deg 36% 46%;
 }
 .section-title {
   text-align: center;
@@ -784,9 +813,7 @@ main:has(.invite-band) + .site-footer,
   border-radius: 22px;
   background: var(--coral-900);
   color: var(--harvest-500);
-  box-shadow:
-    0 4px 6px rgba(26, 38, 43, 0.2),
-    0 28px 42px rgba(26, 38, 43, 0.24);
+  box-shadow: var(--shadow-elevation-medium);
 }
 .member-card.is-center { background: var(--coral-1000); }
 .member-card:nth-child(1) { --topo-turn: 162deg; }
@@ -794,20 +821,29 @@ main:has(.invite-band) + .site-footer,
 .member-card:nth-child(3) { --topo-turn: 252deg; }
 .member-topo {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 72%;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, #000 100%);
+  /* Near full strength through the top half, then an eased fall to nothing
+     at the bottom so the 98% plateau doesn't kink at the midpoint. */
+  --topo-mask: linear-gradient(
+    to bottom,
+    hsl(0 0% 0% / 0.98) 0%,
+    hsl(0 0% 0% / 0.98) 42%,
+    hsl(0 0% 0% / 0.94) 50%,
+    hsl(0 0% 0% / 0.72) 64%,
+    hsl(0 0% 0% / 0.38) 78%,
+    hsl(0 0% 0% / 0.12) 90%,
+    hsl(0 0% 0% / 0) 100%
+  );
+  -webkit-mask-image: var(--topo-mask);
+  mask-image: var(--topo-mask);
 }
 .member-topo img {
   position: absolute;
   left: 50%;
-  top: 72%;
-  width: 250%;
+  top: 50%;
+  width: 168%;
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%) rotate(var(--topo-turn));
@@ -1019,6 +1055,7 @@ main:has(.invite-band) + .site-footer,
 .tint-band.theme-coral {
   background: var(--coral-500);
   color: var(--coral-900);
+  --shadow-color: 0deg 29% 59%;
 }
 .tint-band.theme-coral h2 { color: var(--coral-1000); }
 .tint-band.theme-coral .eyebrow { color: var(--coral-900); }
@@ -1038,6 +1075,7 @@ main:has(.invite-band) + .site-footer,
 .tint-band.theme-blue {
   background: var(--blue-500);
   color: var(--blue-900);
+  --shadow-color: 203deg 28% 58%;
 }
 .tint-band.theme-blue h2 { color: var(--blue-1000); }
 .tint-band.theme-blue .eyebrow { color: var(--blue-900); }
@@ -1212,7 +1250,7 @@ main:has(.invite-band) + .site-footer,
   margin: 0 auto 4rem;
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-elevation-medium);
 }
 .map-embed iframe { display: block; width: 100%; height: 380px; border: 0; }
 
@@ -1345,7 +1383,7 @@ main:has(.invite-band) + .site-footer,
   background: var(--white);
   border-radius: 4px;
   padding: clamp(0.65rem, 3vw, 2.4rem);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-elevation-medium);
 }
 .menu-board {
   display: grid;
@@ -1832,6 +1870,7 @@ main:has(.invite-band) + .site-footer,
 .invite-band {
   background-color: var(--navy-band);
   color: var(--cream);
+  --shadow-color: 199deg 68% 18%;
   position: relative;
   overflow: hidden;
   padding: 3.2rem 0;
