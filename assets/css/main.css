@@ -1604,6 +1604,7 @@ main:has(.invite-band) + .site-footer,
 /* One row under the subscription cards. The contact-form class is only here
    so the shared submit handler picks the form up. */
 .band-blush .sub-signup {
+  position: relative;
   margin-top: 1.35rem;
   padding: 0;
   background: transparent;
@@ -1777,6 +1778,26 @@ main:has(.invite-band) + .site-footer,
   margin: 0.15rem 0;
   width: 100%;
   min-height: 65px;
+}
+/* Subscription check stays off the row. It only takes space if Cloudflare
+   asks the visitor to confirm they are a person. */
+.sub-signup .cf-turnstile {
+  position: absolute;
+  width: 300px;
+  height: 65px;
+  margin: 0;
+  min-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.sub-signup .cf-turnstile.is-interactive {
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 65px;
+  margin: 0.75rem 0 0;
+  opacity: 1;
+  pointer-events: auto;
 }
 .contact-cards {
   display: grid;

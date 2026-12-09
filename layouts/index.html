@@ -142,7 +142,7 @@
           </label>
           <button class="btn btn-primary" type="submit">Get a subscription link</button>
         </div>
-        {{ partial "form-meta.html" . }}
+        {{ partial "form-meta.html" (dict "turnstile" "hidden") }}
         <template data-form-success>
           Thank you, we will send a subscription link within 24 hours. If you have any questions please reach out on our <a href="{{ "/contact/" | relURL }}#contact-form">contact form</a>.
         </template>

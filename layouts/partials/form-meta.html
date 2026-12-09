@@ -2,10 +2,17 @@
 <div class="hp" aria-hidden="true">
   <label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
 </div>
+{{/* Other forms pass the page. Only a dict with turnstile "hidden" opts into the invisible check. */}}
+{{ $hidden := false }}
+{{ $kind := printf "%T" . }}
+{{ if and (not (in $kind "Page")) (not (in $kind "page")) }}
+  {{ if eq (index . "turnstile") "hidden" }}{{ $hidden = true }}{{ end }}
+{{ end }}
 <div
   class="cf-turnstile"
   data-turnstile-host
-  data-action="turnstile-spin-v1"
+  data-action="{{ if $hidden }}subscription{{ else }}turnstile-spin-v1{{ end }}"
+  {{ if $hidden }}data-appearance="interaction-only" data-execution="execute"{{ end }}
   {{ with site.Params.turnstileSiteKey }}data-sitekey="{{ . }}"{{ end }}
 ></div>
 <p class="form-status" data-form-status aria-live="polite" hidden></p>
