@@ -225,7 +225,7 @@ export async function onRequestPost({ request, env }) {
 
   const sender = fields.get("email");
 
-  if (!sender || !isEmail(sender)) {
+  if (sender && !isEmail(sender)) {
     return goTo(request, FAILURE_PATH, "bad-email");
   }
 
@@ -233,6 +233,12 @@ export async function onRequestPost({ request, env }) {
 
   if (phone && !isUsPhone(phone)) {
     return goTo(request, FAILURE_PATH, "bad-phone");
+  }
+
+  /* The subscription form has a phone and no email. Everything else still
+     has to include an address we can reply to. */
+  if (!sender && !isUsPhone(phone)) {
+    return goTo(request, FAILURE_PATH, "bad-email");
   }
 
   const subject = emailSubject(form, fields);
@@ -249,7 +255,9 @@ export async function onRequestPost({ request, env }) {
   };
 
   /* Lets staff reply straight to the person who filled the form. */
-  payload.reply_to = sender;
+  if (sender) {
+    payload.reply_to = sender;
+  }
 
   if (!payload.from || payload.to.length === 0) {
     console.error("form: FORM_FROM or FORM_TO is not set");
@@ -270,6 +278,12 @@ export async function onRequestPost({ request, env }) {
     console.error(`form: Resend returned ${res.status}`, await res.text());
 
     return goTo(request, FAILURE_PATH, `resend-${res.status}`);
+  }
+
+  const thanks = String(form.get("_thanks") || "").trim();
+
+  if (thanks === "subscription") {
+    return goTo(request, `${SUCCESS_PATH}?request=subscription`);
   }
 
   return goTo(request, SUCCESS_PATH);

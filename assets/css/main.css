@@ -1601,6 +1601,71 @@ main:has(.invite-band) + .site-footer,
   background-color: var(--paper);
   padding-right: 2.4rem;
 }
+/* One row under the subscription cards. The contact-form class is only here
+   so the shared submit handler picks the form up. */
+.band-blush .sub-signup {
+  margin-top: 1.35rem;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  gap: 0.75rem;
+}
+.sub-signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.sub-signup-row > label {
+  position: relative;
+  flex: 1 1 9.5rem;
+  min-width: 0;
+}
+.sub-signup-row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.band-blush .sub-signup :is(input, select) {
+  height: 3.15rem;
+  border-color: var(--coral-700);
+  background: var(--white);
+  color: var(--coral-1000);
+  border-radius: 999px;
+}
+.band-blush .sub-signup select:invalid {
+  color: var(--coral-800);
+}
+.band-blush .sub-signup input::placeholder {
+  color: var(--coral-800);
+  opacity: 1;
+}
+.sub-signup-row label:has(select)::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--coral-1000);
+  border-bottom: 2px solid var(--coral-1000);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.band-blush .sub-signup .form-status {
+  color: var(--coral-1000);
+  text-wrap: pretty;
+}
+.band-blush .sub-signup .form-status a {
+  color: var(--coral-1000);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (max-width: 720px) {
+  .sub-signup-row { flex-direction: column; align-items: stretch; }
+  .sub-signup-row > label,
+  .sub-signup-row .btn { flex: 0 0 auto; width: 100%; }
+}
 .contact-form textarea { min-height: 8rem; resize: vertical; }
 .contact-form--float > label:not(.inline) {
   position: relative;

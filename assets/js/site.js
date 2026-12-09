@@ -464,11 +464,15 @@
 
       const failTpl = form.querySelector("[data-form-fail]");
       const failHtml = failTpl ? failTpl.innerHTML.trim() : "";
+      const successTpl = form.querySelector("[data-form-success]");
+      const successHtml = successTpl ? successTpl.innerHTML.trim() : "";
 
       const setStatus = (kind, message) => {
         status.hidden = false;
         if (kind === "error" && failHtml) {
           status.innerHTML = failHtml;
+        } else if (kind === "success" && successHtml) {
+          status.innerHTML = successHtml;
         } else {
           status.textContent = message;
         }
@@ -505,7 +509,7 @@
 
           const url = res.url || "";
           if (url.includes("/thank-you/")) {
-            setStatus("success", "Thanks — we got it and will be in touch.");
+            setStatus("success", successHtml ? "" : "Thanks — we got it and will be in touch.");
             form.reset();
             resetTurnstile(form);
             return;
