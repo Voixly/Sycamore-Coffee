@@ -824,16 +824,16 @@ main:has(.invite-band) + .site-footer,
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  /* See-through at the top, then an eased rise to near full strength
-     through the bottom half so the plateau doesn't kink at the midpoint. */
+  /* Card color shows through the top half. The lines ease in from
+     the middle and hold near full strength at the bottom. */
   --topo-mask: linear-gradient(
     to bottom,
     hsl(0 0% 0% / 0) 0%,
-    hsl(0 0% 0% / 0.12) 10%,
-    hsl(0 0% 0% / 0.38) 22%,
-    hsl(0 0% 0% / 0.72) 36%,
-    hsl(0 0% 0% / 0.94) 50%,
-    hsl(0 0% 0% / 0.98) 58%,
+    hsl(0 0% 0% / 0) 42%,
+    hsl(0 0% 0% / 0.06) 50%,
+    hsl(0 0% 0% / 0.28) 64%,
+    hsl(0 0% 0% / 0.62) 78%,
+    hsl(0 0% 0% / 0.86) 90%,
     hsl(0 0% 0% / 0.98) 100%
   );
   -webkit-mask-image: var(--topo-mask);
